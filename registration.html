@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link href="bootstrap-5.3.8-dist/css/bootstrap-grid.min.css" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: url("shutterstock_761462098-scaled-1-1024x645.jpg") no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Optional dark overlay for better readability */
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 0;
+}
+
+.card {
+    width: 360px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.9); /* glass effect */
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.8s ease-in-out;
+    position: relative;
+    z-index: 1;
+}
+
+h3 {
+    font-weight: 600;
+    color: #333;
+}
+
+.form-control {
+    border-radius: 8px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #4facfe;
+    box-shadow: 0 0 5px rgba(79, 172, 254, 0.5);
+}
+
+.btn {
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: 500;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #5cd65c);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #218838, #4dcc4d);
+    transform: translateY(-2px);
+}
+
+a {
+    text-decoration: none;
+    color: #4facfe;
+    font-weight: 500;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+#msg span {
+    font-weight: 500;
+    display: block;
+    margin-top: 5px;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card shadow p-4">
+    <h3 class="text-center mb-3">Create Account</h3>
+
+    <form id="registerForm">
+        <input type="text" id="fullname" class="form-control mb-2" placeholder="Full Name" required>
+        <input type="email" id="email" class="form-control mb-2" placeholder="Email" required>
+        <input type="text" id="username" class="form-control mb-2" placeholder="Username" required>
+        <input type="password" id="password" class="form-control mb-3" placeholder="Password" required>
+
+        <button class="btn btn-success w-100">Register</button>
+    </form>
+
+    <p class="text-center mt-2">Already have an account? <a href="login.html">Login</a></p>
+    <p id="msg" class="text-center mt-2"></p>
+</div>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const fullname = document.getElementById('fullname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+
+    if (!fullname || !email || !username || !password) {
+        showMsg("All fields are required!", "danger");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+
+    if (users.find(u => u.username === username)) {
+        showMsg("Username already exists!", "danger");
+        return;
+    }
+
+    if (users.find(u => u.email === email)) {
+        showMsg("Email already registered!", "danger");
+        return;
+    }
+
+    users.push({ fullname, email, username, password });
+    localStorage.setItem('users', JSON.stringify(users));
+
+    showMsg("Registration Successful! Redirecting...", "success");
+
+    setTimeout(() => window.location.href = "login.html", 1500);
+});
+
+function showMsg(msg, type) {
+    const msgDiv = document.getElementById('msg');
+    msgDiv.innerHTML = `<span class="text-${type}">${msg}</span>`;
+    setTimeout(() => msgDiv.innerHTML = "", 3000);
+}
+</script>
+
+</body>
+</html>

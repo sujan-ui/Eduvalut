@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses</title>
+    <link href="bootstrap-5.3.8-dist/css/bootstrap-grid.min.css" rel="stylesheet">
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0ba5e7;
+    }
+
+    .navbar {
+        padding: 10px 20px;
+    }
+
+    h3 {
+        font-weight: bold;
+    }
+
+    .card {
+        border-radius: 8px;
+        background: rgb(36, 216, 114);
+        transition: 0.2s;
+    }
+
+    .card:hover {
+        transform: scale(1.02);
+    }
+
+    .card h5 {
+        margin-bottom: 5px;
+    }
+
+    .btn {
+        border-radius: 5px;
+    }
+
+    .btn-primary {
+        background: #007bff;
+        border: none;
+    }
+
+    .btn-primary:hover {
+        background: #0056b3;
+    }
+
+    .btn-success {
+        margin-top: 10px;
+    }
+    .btn-danger {
+    background: #ff4d4d;
+    border: none;
+    padding: 6px 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-danger:hover {
+    background: #cc0000;
+    transform: scale(1.05);
+}
+
+.btn-danger:active {
+    transform: scale(0.95);
+}
+.btn-success {
+    background: #28a745;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-success:hover {
+    background: #1e7e34;
+    transform: scale(1.05);
+}
+
+.btn-success:active {
+    transform: scale(0.95);
+}
+</style>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <span class="navbar-brand">HTML & CSS Learning</span>
+        <a href="logout.html" class="btn btn-danger">Logout</a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h3 class="text-center mb-3">📚 Courses</h3>
+    <div class="text-center mb-4">
+        <a href="quiz.html" class="btn btn-success btn-lg">🧠 Take a Test</a>
+    </div>
+
+    <div class="row" id="coursesRow">
+        <!-- courses will be injected here -->
+    </div>
+</div>
+
+<script>
+    // === SESSION PROTECTION ===
+    if (!sessionStorage.getItem('loggedInUser')) {
+        alert("Please login to access the dashboard.");
+        window.location.href = "login.html";
+    }
+
+    // === Clean course list (fixed YouTube links) ===
+    const courses = [
+        { title: "HTML Full Course", url: "https://www.youtube.com/watch?v=UB1O30fR-EE" },
+        { title: "CSS Full Course", url: "https://www.youtube.com/watch?v=pQN-pnXPaVg" },
+        { title: "Bootstrap 5 Tutorial", url: "https://www.youtube.com/watch?v=1Rs2ND1ryYc" },
+        { title: "JavaScript Basics", url: "https://www.youtube.com/watch?v=G3e-cpL7ofc" },
+        { title: "PWA Introduction", url: "https://www.youtube.com/watch?v=yfoY53QXEnI" },
+        { title: "Responsive Design", url: "https://www.youtube.com/watch?v=OXGznpKZ_sA" },
+        { title: "Flexbox & Grid", url: "https://www.youtube.com/watch?v=PkZNo7MFNFg" },
+        { title: "CSS Animations", url: "https://www.youtube.com/watch?v=rfscVS0vtbw" },
+        { title: "Forms & Validation", url: "https://www.youtube.com/watch?v=3JluqTojuME" },
+        { title: "Modern CSS (2025)", url: "https://www.youtube.com/watch?v=4sosXZsdy-s" }
+    ];
+
+    const row = document.getElementById('coursesRow');
+    courses.forEach((course, index) => {
+        const col = document.createElement('div');
+        col.className = 'col-md-4 mb-3';
+        col.innerHTML = `
+            <div class="card shadow p-3">
+                <h5>Course ${index+1}</h5>
+                <p>${course.title}</p>
+                <a href="${course.url}" target="_blank" class="btn btn-primary">Watch Now</a>
+            </div>
+        `;
+        row.appendChild(col);
+    });
+</script>
+</body>
+</html>

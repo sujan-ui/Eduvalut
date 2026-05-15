@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - PWA Mastery</title>
+    <link href="bootstrap-5.3.8-dist/css/bootstrap-grid.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #f5f7fa 0%, #e9edf2 100%); min-height: 100vh; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-dark bg-primary">
+    <div class="container">
+        <span class="navbar-brand h1">🚀 PWA Mastery Hub</span>
+        <div>
+            <a href="login.html" class="btn btn-outline-light">Login</a>
+            <a href="registration.html" class="btn btn-light">Register</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container text-center mt-5">
+    <h1>Welcome to the Ultimate PWA Learning Platform</h1>
+    <p class="lead">Learn Progressive Web Apps, HTML, CSS, and Bootstrap through video tutorials and quizzes.</p>
+    <hr>
+    <a href="registration.html" class="btn btn-success btn-lg mt-4">Get Started →</a>
+</div>
+
+<script>
+    // Show personalized greeting if already logged in
+    const user = sessionStorage.getItem('loggedInUser');
+    if (user) {
+        const userData = JSON.parse(user);
+        const container = document.querySelector('.container');
+        const welcomeMsg = document.createElement('div');
+        welcomeMsg.className = 'alert alert-info mt-3';
+        welcomeMsg.innerHTML = `Welcome back, <strong>${userData.fullname || userData.username}</strong>! <a href="dashboard.html">Go to Dashboard →</a>`;
+        container.appendChild(welcomeMsg);
+    }
+</script>
+</body>
+</html>
